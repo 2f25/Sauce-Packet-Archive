@@ -25,7 +25,7 @@ concurrency:
 
 jobs:
   build:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 30
     permissions:
       contents: write
@@ -58,7 +58,7 @@ jobs:
           set -euo pipefail
           extra=()
           if [[ "${ALLOW_EMPTY}" == "true" ]]; then extra+=(--allow-empty); fi
-          if [[ "$MANUAL_SOURCE" == "browser" || "$SYNC_MODE" == "browser" ]]; then
+          if [[ "$MANUAL_SOURCE" == "browser" || "$SYNC_MODE" == "browser" || ( "$SYNC_MODE" != "direct" && -z "$EXCEL_DOWNLOAD_URL" ) ]]; then
             ret=3
           else
             set +e
@@ -67,7 +67,7 @@ jobs:
             set -e
           fi
           if [[ "$ret" == "3" ]]; then
-            echo "Public share link returned an Excel viewer; trying its normal Download a Copy menu."
+            echo "Using the public Excel viewer’s normal Download a Copy menu."
             pip install playwright==1.56.0
             python -m playwright install --with-deps chromium
             python scripts/sync_excel.py --mode browser "${extra[@]}"
@@ -86,6 +86,8 @@ jobs:
           if [[ "${ALLOW_EMPTY}" == "true" ]]; then extra+=(--allow-empty); fi
           python scripts/sync_excel.py --mode local --file imports/inventory.xlsx "${extra[@]}"
       - name: Import linked OneDrive photos
+        id: photo_import
+        continue-on-error: true
         run: |
           if python scripts/sync_onedrive_photos.py --needs-download; then
             pip install playwright==1.56.0
@@ -94,6 +96,9 @@ jobs:
           else
             echo "No uncached OneDrive photo links."
           fi
+      - name: Report photo import failure
+        if: steps.photo_import.outcome == 'failure'
+        run: echo '::warning::Photo import could not finish. Retaining existing photographs and continuing deployment.'
       - name: Index photographs
         run: python scripts/build_photo_manifest.py
       - name: Save validated catalog and photographs
