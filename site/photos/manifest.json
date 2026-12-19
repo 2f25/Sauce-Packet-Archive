@@ -1,1 +1,12 @@
-{}
+{
+  "HON000003": {
+    "back": "photos/HON000003-back-od-a378be6db1756b73f76aa65e.png"
+  },
+  "KET000001": {
+    "back": "photos/KET000001-back-od-14b264fc91f15e4999ba451f.png",
+    "front": "photos/KET000001-front-od-47f5d5c7bc711afa83093706.png"
+  },
+  "SPC000002": {
+    "front": "photos/SPC000002-front-od-6b6b9704e4bcd0febb4cff06.png"
+  }
+}
