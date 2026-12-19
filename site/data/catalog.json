@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "source": "Excel Online",
-  "updatedAt": "2026-12-19T05:08:08+00:00",
+  "updatedAt": "2026-12-19T05:26:07+00:00",
   "specimens": [
     {
       "archiveId": "KET000001",
@@ -47,6 +47,21 @@
       "notes": "",
       "frontLink": "https://1drv.ms/i/c/61672e66562c8260/IQDY_UDqmat-Tr32KVN9BdvqAX8WjR6qUS9zbKfUtR31BgU",
       "backLink": "https://1drv.ms/i/c/61672e66562c8260/IQAnLprlml5cSokG_9o6MTQ7AYwz-bI-rRsjlDt4MmDnKII"
+    },
+    {
+      "archiveId": "TEST",
+      "brand": "Test",
+      "name": "Test",
+      "type": "Test",
+      "subtype": "Test",
+      "packaging": "Test",
+      "country": "Test",
+      "printedCode": "Test",
+      "collected": "Test",
+      "productionYear": "Unknown",
+      "notes": "",
+      "frontLink": "",
+      "backLink": ""
     }
   ]
 }
