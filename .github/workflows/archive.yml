@@ -26,7 +26,7 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 30
     permissions:
       contents: write
       pages: read
@@ -39,11 +39,14 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Install workbook reader
-        if: github.event_name != 'push'
+      - name: Install workbook and image readers
         run: pip install -r requirements.txt
+      - name: Test importers
+        run: python -m unittest discover -s tests -v
       - name: Synchronize from Excel Online
-        if: github.event_name != 'push' && inputs.source != 'local'
+        if: inputs.source != 'local'
+        continue-on-error: true
+        id: online_inventory
         env:
           EXCEL_SHARE_URL: ${{ secrets.EXCEL_SHARE_URL }}
           EXCEL_DOWNLOAD_URL: ${{ secrets.EXCEL_DOWNLOAD_URL }}
@@ -71,6 +74,9 @@ jobs:
           elif [[ "$ret" != "0" ]]; then
             exit "$ret"
           fi
+      - name: Report online import failure
+        if: steps.online_inventory.outcome == 'failure'
+        run: echo '::warning::Excel Online import failed. Retaining the last valid inventory and continuing photo synchronization.'
       - name: Import uploaded local workbook
         if: github.event_name == 'workflow_dispatch' && inputs.source == 'local'
         env:
@@ -79,27 +85,35 @@ jobs:
           extra=()
           if [[ "${ALLOW_EMPTY}" == "true" ]]; then extra+=(--allow-empty); fi
           python scripts/sync_excel.py --mode local --file imports/inventory.xlsx "${extra[@]}"
-      - name: Save validated catalog
+      - name: Import linked OneDrive photos
+        run: |
+          if python scripts/sync_onedrive_photos.py --needs-download; then
+            pip install playwright==1.56.0
+            python -m playwright install --with-deps chromium
+            python scripts/sync_onedrive_photos.py
+          else
+            echo "No uncached OneDrive photo links."
+          fi
+      - name: Index photographs
+        run: python scripts/build_photo_manifest.py
+      - name: Save validated catalog and photographs
         id: prepare
         env:
           EVENT_NAME: ${{ github.event_name }}
         run: |
-          if ! git diff --quiet -- site/data/catalog.json; then
+          git add site/data/catalog.json site/photos
+          if ! git diff --cached --quiet; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add site/data/catalog.json
-            git commit -m "Synchronize sauce packet inventory"
+            git commit -m "Synchronize sauce packet inventory and photos"
             git push origin HEAD:main
             echo "deploy=true" >> "$GITHUB_OUTPUT"
           elif [[ "$EVENT_NAME" == "schedule" ]]; then
-            echo "No inventory changes; no deployment required."
+            echo "No inventory or photograph changes; no deployment required."
             echo "deploy=false" >> "$GITHUB_OUTPUT"
           else
             echo "deploy=true" >> "$GITHUB_OUTPUT"
           fi
-      - name: Index photographs
-        if: steps.prepare.outputs.deploy == 'true'
-        run: python scripts/build_photo_manifest.py
       - name: Upload website
         if: steps.prepare.outputs.deploy == 'true'
         uses: actions/upload-pages-artifact@v4
