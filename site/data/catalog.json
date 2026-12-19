@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "source": "Initial inventory snapshot",
-  "updatedAt": "2026-12-18",
+  "source": "Excel Online",
+  "updatedAt": "2026-12-19T05:08:08+00:00",
   "specimens": [
     {
       "archiveId": "KET000001",
@@ -15,8 +15,8 @@
       "collected": "2026-12-16",
       "productionYear": "Unknown",
       "notes": "",
-      "frontLink": "",
-      "backLink": ""
+      "frontLink": "https://1drv.ms/i/c/61672e66562c8260/IQCvNOHkcvWuQZN3qDND1bl5AXjyRMRS54arf0LEeTgtY3E",
+      "backLink": "https://1drv.ms/i/c/61672e66562c8260/IQD47ZGOcwcVTqVas9RDkEMiAejjRYx6UPJOnLKNfRL3J98"
     },
     {
       "archiveId": "SPC000002",
@@ -30,7 +30,7 @@
       "collected": "2026-12-16",
       "productionYear": "Unknown",
       "notes": "",
-      "frontLink": "",
+      "frontLink": "https://1drv.ms/i/c/61672e66562c8260/IQAD3i17t1iaTJRs2Tm46Mb3AXv4MI3yUo89BHCydGUe7qE",
       "backLink": ""
     },
     {
@@ -46,7 +46,7 @@
       "productionYear": "Unknown",
       "notes": "",
       "frontLink": "https://1drv.ms/i/c/61672e66562c8260/IQDY_UDqmat-Tr32KVN9BdvqAX8WjR6qUS9zbKfUtR31BgU",
-      "backLink": ""
+      "backLink": "https://1drv.ms/i/c/61672e66562c8260/IQAnLprlml5cSokG_9o6MTQ7AYwz-bI-rRsjlDt4MmDnKII"
     }
   ]
 }
