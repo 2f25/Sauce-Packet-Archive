@@ -1,0 +1,126 @@
+name: Sauce Packet Archive
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '7,22,37,52 * * * *'
+  workflow_dispatch:
+    inputs:
+      source:
+        description: 'Where to import the workbook from'
+        type: choice
+        options:
+          - online
+          - browser
+          - local
+        default: online
+      allow_empty:
+        description: 'Intentionally publish an empty archive'
+        type: boolean
+        default: false
+
+concurrency:
+  group: sauce-packet-archive-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      pages: read
+    outputs:
+      deploy: ${{ steps.prepare.outputs.deploy }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install workbook reader
+        if: github.event_name != 'push'
+        run: pip install -r requirements.txt
+      - name: Synchronize from Excel Online
+        if: github.event_name != 'push' && inputs.source != 'local'
+        env:
+          EXCEL_SHARE_URL: ${{ secrets.EXCEL_SHARE_URL }}
+          EXCEL_DOWNLOAD_URL: ${{ secrets.EXCEL_DOWNLOAD_URL }}
+          ALLOW_EMPTY: ${{ inputs.allow_empty }}
+          MANUAL_SOURCE: ${{ inputs.source }}
+          SYNC_MODE: ${{ vars.EXCEL_SYNC_MODE }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          extra=()
+          if [[ "${ALLOW_EMPTY}" == "true" ]]; then extra+=(--allow-empty); fi
+          if [[ "$MANUAL_SOURCE" == "browser" || "$SYNC_MODE" == "browser" ]]; then
+            ret=3
+          else
+            set +e
+            python scripts/sync_excel.py --mode direct "${extra[@]}"
+            ret=$?
+            set -e
+          fi
+          if [[ "$ret" == "3" ]]; then
+            echo "Public share link returned an Excel viewer; trying its normal Download a Copy menu."
+            pip install playwright==1.56.0
+            python -m playwright install --with-deps chromium
+            python scripts/sync_excel.py --mode browser "${extra[@]}"
+          elif [[ "$ret" != "0" ]]; then
+            exit "$ret"
+          fi
+      - name: Import uploaded local workbook
+        if: github.event_name == 'workflow_dispatch' && inputs.source == 'local'
+        env:
+          ALLOW_EMPTY: ${{ inputs.allow_empty }}
+        run: |
+          extra=()
+          if [[ "${ALLOW_EMPTY}" == "true" ]]; then extra+=(--allow-empty); fi
+          python scripts/sync_excel.py --mode local --file imports/inventory.xlsx "${extra[@]}"
+      - name: Save validated catalog
+        id: prepare
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+        run: |
+          if ! git diff --quiet -- site/data/catalog.json; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add site/data/catalog.json
+            git commit -m "Synchronize sauce packet inventory"
+            git push origin HEAD:main
+            echo "deploy=true" >> "$GITHUB_OUTPUT"
+          elif [[ "$EVENT_NAME" == "schedule" ]]; then
+            echo "No inventory changes; no deployment required."
+            echo "deploy=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "deploy=true" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Index photographs
+        if: steps.prepare.outputs.deploy == 'true'
+        run: python scripts/build_photo_manifest.py
+      - name: Configure Pages
+        if: steps.prepare.outputs.deploy == 'true'
+        uses: actions/configure-pages@v5
+      - name: Upload website
+        if: steps.prepare.outputs.deploy == 'true'
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: site
+
+  deploy:
+    if: needs.build.outputs.deploy == 'true'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+      contents: read
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publish website
+        id: deployment
+        uses: actions/deploy-pages@v4
