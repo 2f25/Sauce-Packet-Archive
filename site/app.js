@@ -1,8 +1,8 @@
 "use strict";
 const $ = (id) => document.getElementById(id);
 const state = { entries: [], manifest: {}, category: "", page: 1, view: "grid", pageSize: 24 };
-const controls = ["brand-filter","packaging-filter","country-filter","subtype-filter","year-filter"];
-const fieldFor = {"brand-filter":"brand","packaging-filter":"packaging","country-filter":"country","subtype-filter":"subtype","year-filter":"productionYear"};
+const controls = ["brand-filter","packaging-filter","country-filter","subtype-filter"];
+const fieldFor = {"brand-filter":"brand","packaging-filter":"packaging","country-filter":"country","subtype-filter":"subtype"};
 const colors = {"ketchup":"#c72e35","specialty sauce":"#873b92","honey":"#b97a00","mustard":"#a67d0b","mayonnaise":"#716d91","mayo":"#716d91","barbecue":"#85533b","bbq":"#85533b","hot sauce":"#d65825","relish":"#437a45","vinegar":"#776bb1","soy sauce":"#614735","jelly":"#a8457a","salad dressing":"#417f8a","salsa":"#ad4f3b"};
 const dateFmt = new Intl.DateTimeFormat("en-US",{year:"numeric",month:"short",day:"numeric",timeZone:"UTC"});
 const collator = new Intl.Collator("en",{numeric:true,sensitivity:"base"});
@@ -91,7 +91,7 @@ function filtered(){
   const found=state.entries.filter(e=>{
     if(state.category && e.type!==state.category)return false;
     if(chosen.some(([field,val])=>val && e[field]!==val))return false;
-    const hay=normal(Object.values(e).join(" "));
+    const hay=normal([e.archiveId,e.brand,e.name,e.type,e.subtype,e.packaging,e.country,e.printedCode,e.collected,e.notes].join(" "));
     return words.every(w=>hay.includes(w));
   });
   switch($("sort").value){
@@ -110,7 +110,7 @@ function specimenCard(e){
   const src=front.preview||front.source||back.preview||back.source;
   const isPreview=Boolean(src && (src===front.preview||src===back.preview));
   if(src){panel.append(photoImage(src,e.brand+" "+e.name,isPreview?"preview":"original")); if(isPreview)panel.append(element("span","preview-label","AI-edited preview"));}
-  else panel.append(element("div","no-photo",front.link||back.link?"Linked photo available":"No photo yet"));
+  else panel.append(element("div","no-photo",front.link||back.link?"Photo pending synchronization":"No photo yet"));
   const body=element("div","card-content");
   body.append(element("span","archive-id",e.archiveId),element("span","item-brand",display(e.brand)),element("h3","item-name",display(e.name)));
   const meta=element("div","item-meta");meta.append(element("span","item-type",display(e.type)),element("span","",display(e.packaging)),element("span","item-arrow","↗"));body.append(meta);
@@ -130,29 +130,25 @@ function updateView(view){state.view=view;$("grid-view").setAttribute("aria-pres
 function addField(list,label,value,cls){
   const row=element("div","");row.append(element("dt","",label),element("dd",cls,display(value)));list.append(row);
 }
-function safeLink(href,label){const a=element("a","",label);a.href=href;a.target="_blank";a.rel="noopener noreferrer";return a}
 let activeId="";
 function openDetail(id,writeHash){
   const e=state.entries.find(x=>x.archiveId===id);if(!e)return;
   activeId=id;
   const target=$("detail-content");target.replaceChildren();const layout=element("div","detail-layout");layout.style.setProperty("--type-color",colorFor(e.type));
-  const photoColumn=element("div","");const panel=element("div","detail-photo");const tabs=element("div","photo-tabs");const links=element("div","photo-links");const notice=element("p","photo-notice");
+  const photoColumn=element("div","");const panel=element("div","detail-photo");const tabs=element("div","photo-tabs");const notice=element("p","photo-notice");
   const mediaBySide={front:media(e,"front"),back:media(e,"back")};
   function show(side){
-    const m=mediaBySide[side];panel.replaceChildren();links.replaceChildren();notice.textContent="";
+    const m=mediaBySide[side];panel.replaceChildren();notice.textContent="";
     if(m.source) panel.append(photoImage(m.source,e.brand+" "+e.name+" — "+side));
-    else panel.append(element("p","no-photo",m.link?"This photo is available from its linked page.":"No "+side+" photo recorded."));
-    if(m.original)links.append(safeLink(m.original,"Open original photograph ↗"));
-    else if(m.source)links.append(safeLink(m.source,"Open full image ↗"));
-    if(m.link && m.link!==m.source)links.append(safeLink(m.link,"Open spreadsheet photo link ↗"));
+    else panel.append(element("p","no-photo",m.link?"Photo pending synchronization.":"No "+side+" photo recorded."));
     if(m.preview)notice.textContent="Collection card uses an AI-edited preview. The photograph above is the original when available.";
     for(const button of tabs.children)button.setAttribute("aria-pressed",String(button.dataset.side===side));
   }
   for(const side of ["front","back"]){const m=mediaBySide[side];if(side==="back"&&!m.source&&!m.link&&!m.preview)continue;const btn=element("button","",side==="front"?"Front":"Back");btn.type="button";btn.dataset.side=side;btn.addEventListener("click",()=>show(side));tabs.append(btn);}
-  photoColumn.append(panel,tabs,links,notice);show("front");
+  photoColumn.append(panel,tabs,notice);show("front");
   const detail=element("div","detail-copy");const title=element("h2","",e.name);title.id="detail-title";detail.append(element("span","archive-id",e.archiveId),element("p","item-brand",e.brand),title);
   const list=element("dl","record-fields");
-  addField(list,"Sauce type",e.type);addField(list,"Subtype",e.subtype);addField(list,"Packaging",e.packaging);addField(list,"Country",e.country);addField(list,"Printed code",e.printedCode,"code");addField(list,"Date collected",dateText(e.collected));addField(list,"Production year",e.productionYear||"Unknown");if(e.dateSource)addField(list,"Date source",e.dateSource);if(e.notes)addField(list,"Notes",e.notes);
+  addField(list,"Sauce type",e.type);addField(list,"Subtype",e.subtype);addField(list,"Packaging",e.packaging);addField(list,"Country",e.country);addField(list,"Printed code",e.printedCode,"code");addField(list,"Date collected",dateText(e.collected));if(e.notes)addField(list,"Notes",e.notes);
   detail.append(list);layout.append(photoColumn,detail);target.append(layout);
   const dialog=$("detail"); if(!dialog.open)dialog.showModal();$("close-detail").focus();
   if(writeHash)history.pushState(null,"","#specimen="+encodeURIComponent(id));
