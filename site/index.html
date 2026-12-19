@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A catalog of condiment packets, tubs, and their packaging variations.">
+  <meta name="theme-color" content="#f7f5ef">
+  <title>Sauce Packet Archive</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#catalog">Skip to collection</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="identity" href="./" aria-label="Sauce Packet Archive home">
+        <span class="mark" aria-hidden="true"><svg viewBox="0 0 32 40" fill="none"><path d="M6 4h20l2 3-2 3 2 3-2 3v17l2 3H4l2-3V16l-2-3 2-3-2-3 2-3Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M11 16h10v12H11z" fill="currentColor"/><path d="M11 8h10M11 32h10" stroke="currentColor" stroke-width="1.5"/></svg></span>
+        <span>Sauce Packet <strong>Archive</strong></span>
+      </a>
+      <nav aria-label="Main navigation"><a href="#catalog">Collection</a><a href="#about">About</a></nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="intro">
+      <div>
+        <h1>Condiment packaging,<br><em>preserved.</em></h1>
+        <p>An evolving collection of condiment packaging, documented one specimen at a time.</p>
+      </div>
+      <div class="stats" aria-label="Collection statistics">
+        <div><strong id="total-stat">—</strong><span>Specimens</span></div>
+        <div><strong id="brand-stat">—</strong><span>Brands</span></div>
+        <div><strong id="type-stat">—</strong><span>Sauce types</span></div>
+        <div><strong id="country-stat">—</strong><span>Countries</span></div>
+      </div>
+    </section>
+    <section class="catalog" id="catalog" aria-labelledby="catalog-title">
+      <div class="catalog-heading">
+        <h2 id="catalog-title">The collection</h2>
+        <span id="sync-status" class="sync-status">Loading inventory…</span>
+      </div>
+      <div id="category-tabs" class="category-tabs" aria-label="Sauce categories"></div>
+      <div class="controls">
+        <label class="search-field">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg>
+          <span class="sr-only">Search archive</span><input id="search" type="search" placeholder="Search brands, archive numbers, codes…" autocomplete="off">
+        </label>
+        <label class="control"><span class="sr-only">Brand</span><select id="brand-filter"><option value="">All brands</option></select></label>
+        <label class="control"><span class="sr-only">Packaging</span><select id="packaging-filter"><option value="">All packaging</option></select></label>
+        <label class="control"><span class="sr-only">Country</span><select id="country-filter"><option value="">All countries</option></select></label>
+        <label class="control"><span class="sr-only">Sort</span><select id="sort"><option value="oldest">Archive # ↑</option><option value="newest">Archive # ↓</option><option value="brand">Brand A–Z</option><option value="recent">Recently collected</option></select></label>
+        <details class="advanced">
+          <summary>More filters</summary>
+          <div class="advanced-content">
+            <label>Subtype<select id="subtype-filter"><option value="">All subtypes</option></select></label>
+            <label>Production year<select id="year-filter"><option value="">All years</option></select></label>
+          </div>
+        </details>
+      </div>
+      <div class="result-bar">
+        <p id="result-count" aria-live="polite">Loading specimens…</p>
+        <div class="result-actions">
+          <button id="reset" class="text-button" type="button">Clear filters</button>
+          <div class="view-switch" aria-label="Collection view">
+            <button type="button" id="grid-view" aria-pressed="true" aria-label="Grid view" title="Grid view"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg></button>
+            <button type="button" id="list-view" aria-pressed="false" aria-label="List view" title="List view"><svg viewBox="0 0 24 24"><path d="M8 5h13M8 12h13M8 19h13M3 5h1M3 12h1M3 19h1"/></svg></button>
+          </div>
+        </div>
+      </div>
+      <div id="specimens" class="specimen-grid" aria-live="polite"></div>
+      <div id="pagination" class="pagination" hidden>
+        <button id="prev-page" type="button">← Previous</button><span id="page-info"></span><button id="next-page" type="button">Next →</button>
+      </div>
+      <noscript><p>Enable JavaScript to browse the collection.</p></noscript>
+    </section>
+    <section id="about" class="about">
+      <h2>About the archive</h2>
+      <p>The collection records the physical packaging of sauces and condiments, including design variations, printed codes, and photographs. Each specimen receives a unique archive number. A collection date records when a specimen was obtained; it is not a production date. Unverified production years are listed as Unknown.</p>
+      <p>Original photographs are retained for reference. Where a separate AI-edited display preview is shown, it is labeled and should not be treated as documentary evidence.</p>
+    </section>
+  </main>
+  <footer><div class="wrap footer-inner"><span>Sauce Packet Archive</span><a href="#catalog">Back to collection ↑</a></div></footer>
+  <dialog id="detail" aria-labelledby="detail-title">
+    <div class="dialog-inner">
+      <button type="button" class="close-button" id="close-detail" aria-label="Close specimen details">×</button>
+      <div id="detail-content"></div>
+    </div>
+  </dialog>
+</body>
+</html>

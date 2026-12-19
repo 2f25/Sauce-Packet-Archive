@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "source": "Initial inventory snapshot",
+  "updatedAt": "2026-12-18",
+  "specimens": [
+    {
+      "archiveId": "KET000001",
+      "brand": "Heinz",
+      "name": "Tomato Ketchup",
+      "type": "Ketchup",
+      "subtype": "Standard",
+      "packaging": "Packet",
+      "country": "United States",
+      "printedCode": "04050036052700",
+      "collected": "2026-12-16",
+      "productionYear": "Unknown",
+      "notes": "",
+      "frontLink": "",
+      "backLink": ""
+    },
+    {
+      "archiveId": "SPC000002",
+      "brand": "Chick-fil-A",
+      "name": "Chick-fil-A Sauce",
+      "type": "Specialty Sauce",
+      "subtype": "N/A",
+      "packaging": "Tub",
+      "country": "United States",
+      "printedCode": "436336",
+      "collected": "2026-12-16",
+      "productionYear": "Unknown",
+      "notes": "",
+      "frontLink": "",
+      "backLink": ""
+    },
+    {
+      "archiveId": "HON000003",
+      "brand": "Nature Nate's",
+      "name": "100% Pure Raw & Unfiltered Honey Mini",
+      "type": "Honey",
+      "subtype": "Standard",
+      "packaging": "Packet",
+      "country": "United States",
+      "printedCode": "n/a",
+      "collected": "2026-12-17",
+      "productionYear": "Unknown",
+      "notes": "",
+      "frontLink": "",
+      "backLink": ""
+    }
+  ]
+}
