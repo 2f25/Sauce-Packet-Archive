@@ -93,11 +93,11 @@ def download_photo(context, url, target):
         page.goto(url, wait_until="domcontentloaded", timeout=35000)
         # The anonymous OneDrive photo viewer exposes a normal Download menu.
         # Do not proceed through a sign-in or challenge.
-        button = page.get_by_text("Download", exact=True).first
-        button.wait_for(state="visible", timeout=25000)
+        button = page.get_by_role("menuitem", name="Download", exact=True).first
+        button.wait_for(state="visible", timeout=45000)
         if urlsplit(page.url).hostname != "onedrive.live.com":
             raise ValueError("Unexpected OneDrive viewer destination.")
-        with page.expect_download(timeout=35000) as event:
+        with page.expect_download(timeout=60000) as event:
             button.click(timeout=10000)
         event.value.save_as(target)
     finally:
