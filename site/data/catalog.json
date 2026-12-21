@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "source": "Excel Online",
-  "updatedAt": "2026-12-19T05:31:19+00:00",
+  "updatedAt": "2026-12-21T01:01:34+00:00",
   "specimens": [
     {
       "archiveId": "KET000001",
@@ -11,7 +11,7 @@
       "subtype": "Standard",
       "packaging": "Packet",
       "country": "United States",
-      "printedCode": "04050036052700",
+      "printedCode": "",
       "collected": "2026-12-16",
       "productionYear": "Unknown",
       "notes": "",
@@ -26,7 +26,7 @@
       "subtype": "N/A",
       "packaging": "Tub",
       "country": "United States",
-      "printedCode": "436336",
+      "printedCode": "",
       "collected": "2026-12-16",
       "productionYear": "Unknown",
       "notes": "",
@@ -41,7 +41,7 @@
       "subtype": "Standard",
       "packaging": "Packet",
       "country": "United States",
-      "printedCode": "n/a",
+      "printedCode": "",
       "collected": "2026-12-17",
       "productionYear": "Unknown",
       "notes": "",
