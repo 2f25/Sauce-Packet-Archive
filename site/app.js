@@ -20,6 +20,10 @@ function colorFor(type) {
 }
 function safeString(v) {return String(v??"").trim()}
 function display(v,fallback="—"){return safeString(v)||fallback}
+function canonicalSubtype(value){
+  const subtype=safeString(value);
+  return /^(n\s*\/\s*a|standard)$/i.test(subtype)?"Standard":subtype;
+}
 function dateText(v){
   if(!v) return "Unknown";
   const d=new Date(v);
@@ -138,17 +142,29 @@ function openDetail(id,writeHash){
   const photoColumn=element("div","");const panel=element("div","detail-photo");const tabs=element("div","photo-tabs");const notice=element("p","photo-notice");
   const mediaBySide={front:media(e,"front"),back:media(e,"back")};
   function show(side){
-    const m=mediaBySide[side];panel.replaceChildren();notice.textContent="";
-    if(m.source) panel.append(photoImage(m.source,e.brand+" "+e.name+" — "+side));
-    else panel.append(element("p","no-photo",m.link?"Photo pending synchronization.":"No "+side+" photo recorded."));
-    if(m.preview)notice.textContent="Collection card uses an AI-edited preview. The photograph above is the original when available.";
+    panel.replaceChildren();notice.textContent="";
+    panel.classList.toggle("notes-panel",side==="notes");
+    if(side==="notes"){
+      const note=safeString(e.notes);
+      panel.append(element("p",note?"specimen-notes":"no-photo",note||"No notes recorded."));
+    }else{
+      const m=mediaBySide[side];
+      if(m.source) panel.append(photoImage(m.source,e.brand+" "+e.name+" — "+side));
+      else panel.append(element("p","no-photo",m.link?"Photo pending synchronization.":"No "+side+" photo recorded."));
+      if(m.preview)notice.textContent="Collection card uses an AI-edited preview. The photograph above is the original when available.";
+    }
     for(const button of tabs.children)button.setAttribute("aria-pressed",String(button.dataset.side===side));
   }
-  for(const side of ["front","back"]){const m=mediaBySide[side];if(side==="back"&&!m.source&&!m.link&&!m.preview)continue;const btn=element("button","",side==="front"?"Front":"Back");btn.type="button";btn.dataset.side=side;btn.addEventListener("click",()=>show(side));tabs.append(btn);}
+  for(const side of ["front","back","notes"]){
+    const m=mediaBySide[side];
+    if(side==="back"&&!m.source&&!m.link&&!m.preview)continue;
+    const btn=element("button","",{front:"Front",back:"Back",notes:"Notes"}[side]);
+    btn.type="button";btn.dataset.side=side;btn.addEventListener("click",()=>show(side));tabs.append(btn);
+  }
   photoColumn.append(panel,tabs,notice);show("front");
   const detail=element("div","detail-copy");const title=element("h2","",e.name);title.id="detail-title";detail.append(element("span","archive-id",e.archiveId),element("p","item-brand",e.brand),title);
   const list=element("dl","record-fields");
-  addField(list,"Sauce type",e.type);addField(list,"Subtype",e.subtype);addField(list,"Packaging",e.packaging);addField(list,"Country",e.country);addField(list,"Printed code",e.printedCode,"code");addField(list,"Date collected",dateText(e.collected));if(e.notes)addField(list,"Notes",e.notes);
+  addField(list,"Sauce type",e.type);addField(list,"Subtype",e.subtype);addField(list,"Packaging",e.packaging);addField(list,"Country",e.country);addField(list,"Printed code",e.printedCode,"code");addField(list,"Date collected",dateText(e.collected));
   detail.append(list);layout.append(photoColumn,detail);target.append(layout);
   const dialog=$("detail"); if(!dialog.open)dialog.showModal();$("close-detail").focus();
   if(writeHash)history.pushState(null,"","#specimen="+encodeURIComponent(id));
@@ -164,7 +180,7 @@ async function initialize(){
     if(!dataRes.ok)throw new Error("Inventory unavailable");
     const data=await dataRes.json();
     if(!Array.isArray(data.specimens))throw new Error("Invalid inventory data");
-    state.entries=data.specimens;
+    state.entries=data.specimens.map(e=>({...e,subtype:canonicalSubtype(e.subtype)}));
     if(manifestRes?.ok)try{state.manifest=await manifestRes.json()}catch{}
     $("sync-status").textContent=data.source==="Excel Online"?"Last data change: "+dateText(data.updatedAt):data.source==="Local Excel import"?"Local import: "+dateText(data.updatedAt):"Starter inventory · "+dateText(data.updatedAt);
     renderStats();fillFilters();renderCategories();renderResults();followHash();
