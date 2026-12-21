@@ -95,7 +95,7 @@ function filtered(){
   const found=state.entries.filter(e=>{
     if(state.category && e.type!==state.category)return false;
     if(chosen.some(([field,val])=>val && e[field]!==val))return false;
-    const hay=normal([e.archiveId,e.brand,e.name,e.type,e.subtype,e.packaging,e.country,e.printedCode,e.collected,e.notes].join(" "));
+    const hay=normal([e.archiveId,e.brand,e.name,e.type,e.subtype,e.packaging,e.country,e.collected,e.notes].join(" "));
     return words.every(w=>hay.includes(w));
   });
   switch($("sort").value){
@@ -142,29 +142,22 @@ function openDetail(id,writeHash){
   const photoColumn=element("div","");const panel=element("div","detail-photo");const tabs=element("div","photo-tabs");const notice=element("p","photo-notice");
   const mediaBySide={front:media(e,"front"),back:media(e,"back")};
   function show(side){
-    panel.replaceChildren();notice.textContent="";
-    panel.classList.toggle("notes-panel",side==="notes");
-    if(side==="notes"){
-      const note=safeString(e.notes);
-      panel.append(element("p",note?"specimen-notes":"no-photo",note||"No notes recorded."));
-    }else{
-      const m=mediaBySide[side];
-      if(m.source) panel.append(photoImage(m.source,e.brand+" "+e.name+" — "+side));
-      else panel.append(element("p","no-photo",m.link?"Photo pending synchronization.":"No "+side+" photo recorded."));
-      if(m.preview)notice.textContent="Collection card uses an AI-edited preview. The photograph above is the original when available.";
-    }
+    const m=mediaBySide[side];panel.replaceChildren();notice.textContent="";
+    if(m.source) panel.append(photoImage(m.source,e.brand+" "+e.name+" — "+side));
+    else panel.append(element("p","no-photo",m.link?"Photo pending synchronization.":"No "+side+" photo recorded."));
+    if(m.preview)notice.textContent="Collection card uses an AI-edited preview. The photograph above is the original when available.";
     for(const button of tabs.children)button.setAttribute("aria-pressed",String(button.dataset.side===side));
   }
-  for(const side of ["front","back","notes"]){
+  for(const side of ["front","back"]){
     const m=mediaBySide[side];
     if(side==="back"&&!m.source&&!m.link&&!m.preview)continue;
-    const btn=element("button","",{front:"Front",back:"Back",notes:"Notes"}[side]);
+    const btn=element("button","",side==="front"?"Front":"Back");
     btn.type="button";btn.dataset.side=side;btn.addEventListener("click",()=>show(side));tabs.append(btn);
   }
   photoColumn.append(panel,tabs,notice);show("front");
   const detail=element("div","detail-copy");const title=element("h2","",e.name);title.id="detail-title";detail.append(element("span","archive-id",e.archiveId),element("p","item-brand",e.brand),title);
   const list=element("dl","record-fields");
-  addField(list,"Sauce type",e.type);addField(list,"Subtype",e.subtype);addField(list,"Packaging",e.packaging);addField(list,"Country",e.country);addField(list,"Printed code",e.printedCode,"code");addField(list,"Date collected",dateText(e.collected));
+  addField(list,"Sauce type",e.type);addField(list,"Subtype",e.subtype);addField(list,"Packaging",e.packaging);addField(list,"Country",e.country);addField(list,"Notes",safeString(e.notes)||"No notes recorded.","specimen-notes");addField(list,"Date collected",dateText(e.collected));
   detail.append(list);layout.append(photoColumn,detail);target.append(layout);
   const dialog=$("detail"); if(!dialog.open)dialog.showModal();$("close-detail").focus();
   if(writeHash)history.pushState(null,"","#specimen="+encodeURIComponent(id));
