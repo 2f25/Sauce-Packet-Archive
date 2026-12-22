@@ -3,9 +3,20 @@
     "back": "photos/HON000003-back-od-a378be6db1756b73f76aa65e.png",
     "front": "photos/HON000003-front-od-d14aa1cd783cbca4a1c83c97.png"
   },
+  "HOT000005": {
+    "back": "photos/HOT000005-back-od-9f2d9c8e31ea47f7438e7b9f.png",
+    "front": "photos/HOT000005-front-od-3af69fa991cbea0ca14e843d.png"
+  },
   "KET000001": {
     "back": "photos/KET000001-back-od-14b264fc91f15e4999ba451f.png",
     "front": "photos/KET000001-front-od-47f5d5c7bc711afa83093706.png"
+  },
+  "KET000004": {
+    "back": "photos/KET000004-back-od-6d948f173f478f0a6e977a01.png",
+    "front": "photos/KET000004-front-od-3a5350dab60fd177eafb538d.png"
+  },
+  "OIL000006": {
+    "back": "photos/OIL000006-back-od-f50b88161afc2fcf39ea96a7.png"
   },
   "SPC000002": {
     "front": "photos/SPC000002-front-od-6b6b9704e4bcd0febb4cff06.png"

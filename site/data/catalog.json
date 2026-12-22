@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "source": "Excel Online",
-  "updatedAt": "2026-12-21T01:01:34+00:00",
+  "updatedAt": "2026-12-22T04:15:36+00:00",
   "specimens": [
     {
       "archiveId": "KET000001",
@@ -47,6 +47,51 @@
       "notes": "",
       "frontLink": "https://1drv.ms/i/c/61672e66562c8260/IQDY_UDqmat-Tr32KVN9BdvqAX8WjR6qUS9zbKfUtR31BgU",
       "backLink": "https://1drv.ms/i/c/61672e66562c8260/IQAnLprlml5cSokG_9o6MTQ7AYwz-bI-rRsjlDt4MmDnKII"
+    },
+    {
+      "archiveId": "KET000004",
+      "brand": "In-N-Out Burger",
+      "name": "Tomato Ketchup",
+      "type": "Ketchup",
+      "subtype": "Standard",
+      "packaging": "Packet",
+      "country": "United States",
+      "printedCode": "",
+      "collected": "2026-12-20",
+      "productionYear": "Unknown",
+      "notes": "",
+      "frontLink": "https://1drv.ms/i/c/61672e66562c8260/IQD21CEroBf8TKAghBT03chXAcXxb2sMZrMKQZeI5yPSSps",
+      "backLink": "https://1drv.ms/i/c/61672e66562c8260/IQBbRLQX41QCSKjyY-ELj6kxAb3Xd9i0dS2MRoUSBcAMLmw"
+    },
+    {
+      "archiveId": "HOT000005",
+      "brand": "Taco Bell",
+      "name": "Hot",
+      "type": "Hot Sauce",
+      "subtype": "Standard",
+      "packaging": "Packet",
+      "country": "United States",
+      "printedCode": "",
+      "collected": "2026-12-20",
+      "productionYear": "Unknown",
+      "notes": "Sauce Wisdom \"Step Aside\"",
+      "frontLink": "https://1drv.ms/i/c/61672e66562c8260/IQAgf-RUTsvgTr5Ubf8IQbptAdB5MFbaopQKvniu0_IVJDA",
+      "backLink": "https://1drv.ms/i/c/61672e66562c8260/IQAXxG0C9Vt_Rq4684xBTIJ3AYtUBDFPzEL0NhOJrz5_vi8"
+    },
+    {
+      "archiveId": "OIL000006",
+      "brand": "Rakkan",
+      "name": "Chili Oil",
+      "type": "Oil",
+      "subtype": "Chili",
+      "packaging": "Packet",
+      "country": "United States",
+      "printedCode": "",
+      "collected": "2026-12-20",
+      "productionYear": "Unknown",
+      "notes": "",
+      "frontLink": "https://1drv.ms/i/c/61672e66562c8260/IQAtymZ5c042SKIm6XnAAipXAfH-c2V5efQ8AR77ZYAczRk",
+      "backLink": "https://1drv.ms/i/c/61672e66562c8260/IQBG8XHTUx_XRrUZ_18G4l14Ab2_FEhcRoznRMtZAn8tJ8w"
     }
   ]
 }
