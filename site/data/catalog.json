@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "source": "Excel Online",
-  "updatedAt": "2026-12-22T04:15:36+00:00",
+  "updatedAt": "2026-12-22T05:38:00+00:00",
   "specimens": [
     {
       "archiveId": "KET000001",
@@ -15,8 +15,8 @@
       "collected": "2026-12-16",
       "productionYear": "Unknown",
       "notes": "",
-      "frontLink": "https://1drv.ms/i/c/61672e66562c8260/IQCvNOHkcvWuQZN3qDND1bl5AXjyRMRS54arf0LEeTgtY3E",
-      "backLink": "https://1drv.ms/i/c/61672e66562c8260/IQD47ZGOcwcVTqVas9RDkEMiAejjRYx6UPJOnLKNfRL3J98"
+      "frontLink": "https://1drv.ms/i/c/61672e66562c8260/IQAxWYfzoxajTaBa7tmzKJ_ZAWK8yRFhVMQVFe5zzJaNiCw",
+      "backLink": "https://1drv.ms/i/c/61672e66562c8260/IQBXl4lxljdgQpcoCn-nFb6iAYYrgWlyjyQzoZmIrKSVQiU"
     },
     {
       "archiveId": "SPC000002",
@@ -30,7 +30,7 @@
       "collected": "2026-12-16",
       "productionYear": "Unknown",
       "notes": "",
-      "frontLink": "https://1drv.ms/i/c/61672e66562c8260/IQAD3i17t1iaTJRs2Tm46Mb3AXv4MI3yUo89BHCydGUe7qE",
+      "frontLink": "https://1drv.ms/i/c/61672e66562c8260/IQDTUZ6-Ht3gTJsbcgZS-pVzAd8quxiD5nFtvsR3geAmgdo",
       "backLink": ""
     },
     {
@@ -45,8 +45,8 @@
       "collected": "2026-12-17",
       "productionYear": "Unknown",
       "notes": "",
-      "frontLink": "https://1drv.ms/i/c/61672e66562c8260/IQDY_UDqmat-Tr32KVN9BdvqAX8WjR6qUS9zbKfUtR31BgU",
-      "backLink": "https://1drv.ms/i/c/61672e66562c8260/IQAnLprlml5cSokG_9o6MTQ7AYwz-bI-rRsjlDt4MmDnKII"
+      "frontLink": "https://1drv.ms/i/c/61672e66562c8260/IQAL-zoIfnNIQId-FZ-2HbUaAe5EkYyjAcwzrb-Yf3j2yNo",
+      "backLink": "https://1drv.ms/i/c/61672e66562c8260/IQALfWsdqFKbTLGKjx-c2wQ6AWHx7EAtr4upro2UUmv4rWg"
     },
     {
       "archiveId": "KET000004",
@@ -60,8 +60,8 @@
       "collected": "2026-12-20",
       "productionYear": "Unknown",
       "notes": "",
-      "frontLink": "https://1drv.ms/i/c/61672e66562c8260/IQD21CEroBf8TKAghBT03chXAcXxb2sMZrMKQZeI5yPSSps",
-      "backLink": "https://1drv.ms/i/c/61672e66562c8260/IQBbRLQX41QCSKjyY-ELj6kxAb3Xd9i0dS2MRoUSBcAMLmw"
+      "frontLink": "https://1drv.ms/i/c/61672e66562c8260/IQCTixeLiCZgSpTfjxvvp9sVAfvWRSvwJwLEN2RwUkrG43M",
+      "backLink": "https://1drv.ms/i/c/61672e66562c8260/IQDA6oy-41YLTbSgqrBtRCQ6Acg40wY0D2yAyi_bbZE7TYg"
     },
     {
       "archiveId": "HOT000005",
@@ -75,8 +75,8 @@
       "collected": "2026-12-20",
       "productionYear": "Unknown",
       "notes": "Sauce Wisdom \"Step Aside\"",
-      "frontLink": "https://1drv.ms/i/c/61672e66562c8260/IQAgf-RUTsvgTr5Ubf8IQbptAdB5MFbaopQKvniu0_IVJDA",
-      "backLink": "https://1drv.ms/i/c/61672e66562c8260/IQAXxG0C9Vt_Rq4684xBTIJ3AYtUBDFPzEL0NhOJrz5_vi8"
+      "frontLink": "https://1drv.ms/i/c/61672e66562c8260/IQDqXEnS3froSK_9SnuZ_LbkAT06VemAnAnMkOVkr-Ua4jM",
+      "backLink": "https://1drv.ms/i/c/61672e66562c8260/IQBcTtsATdhXQrrXILX0kPDxAYKv2Xgc5jJSrIN9pNN5BgI"
     },
     {
       "archiveId": "OIL000006",
@@ -90,8 +90,8 @@
       "collected": "2026-12-20",
       "productionYear": "Unknown",
       "notes": "",
-      "frontLink": "https://1drv.ms/i/c/61672e66562c8260/IQAtymZ5c042SKIm6XnAAipXAfH-c2V5efQ8AR77ZYAczRk",
-      "backLink": "https://1drv.ms/i/c/61672e66562c8260/IQBG8XHTUx_XRrUZ_18G4l14Ab2_FEhcRoznRMtZAn8tJ8w"
+      "frontLink": "https://1drv.ms/i/c/61672e66562c8260/IQAp9SB-NALwS6TrfISaRmbyAQK6NTZRlC3w839f10sVbs0",
+      "backLink": "https://1drv.ms/i/c/61672e66562c8260/IQC6OLO628cpSYpCTW07iMZvAYuCm0inehoM6tYrgF95V_Y"
     }
   ]
 }
