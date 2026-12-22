@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "source": "Excel Online",
-  "updatedAt": "2026-12-22T05:38:00+00:00",
+  "updatedAt": "2026-12-22T10:01:05+00:00",
   "specimens": [
     {
       "archiveId": "KET000001",
@@ -15,8 +15,8 @@
       "collected": "2026-12-16",
       "productionYear": "Unknown",
       "notes": "",
-      "frontLink": "https://1drv.ms/i/c/61672e66562c8260/IQAxWYfzoxajTaBa7tmzKJ_ZAWK8yRFhVMQVFe5zzJaNiCw",
-      "backLink": "https://1drv.ms/i/c/61672e66562c8260/IQBXl4lxljdgQpcoCn-nFb6iAYYrgWlyjyQzoZmIrKSVQiU"
+      "frontLink": "",
+      "backLink": ""
     },
     {
       "archiveId": "SPC000002",
@@ -30,7 +30,7 @@
       "collected": "2026-12-16",
       "productionYear": "Unknown",
       "notes": "",
-      "frontLink": "https://1drv.ms/i/c/61672e66562c8260/IQDTUZ6-Ht3gTJsbcgZS-pVzAd8quxiD5nFtvsR3geAmgdo",
+      "frontLink": "",
       "backLink": ""
     },
     {
@@ -45,8 +45,8 @@
       "collected": "2026-12-17",
       "productionYear": "Unknown",
       "notes": "",
-      "frontLink": "https://1drv.ms/i/c/61672e66562c8260/IQAL-zoIfnNIQId-FZ-2HbUaAe5EkYyjAcwzrb-Yf3j2yNo",
-      "backLink": "https://1drv.ms/i/c/61672e66562c8260/IQALfWsdqFKbTLGKjx-c2wQ6AWHx7EAtr4upro2UUmv4rWg"
+      "frontLink": "",
+      "backLink": ""
     },
     {
       "archiveId": "KET000004",
@@ -60,8 +60,8 @@
       "collected": "2026-12-20",
       "productionYear": "Unknown",
       "notes": "",
-      "frontLink": "https://1drv.ms/i/c/61672e66562c8260/IQCTixeLiCZgSpTfjxvvp9sVAfvWRSvwJwLEN2RwUkrG43M",
-      "backLink": "https://1drv.ms/i/c/61672e66562c8260/IQDA6oy-41YLTbSgqrBtRCQ6Acg40wY0D2yAyi_bbZE7TYg"
+      "frontLink": "",
+      "backLink": ""
     },
     {
       "archiveId": "HOT000005",
@@ -74,9 +74,9 @@
       "printedCode": "",
       "collected": "2026-12-20",
       "productionYear": "Unknown",
-      "notes": "Sauce Wisdom \"Step Aside\"",
-      "frontLink": "https://1drv.ms/i/c/61672e66562c8260/IQDqXEnS3froSK_9SnuZ_LbkAT06VemAnAnMkOVkr-Ua4jM",
-      "backLink": "https://1drv.ms/i/c/61672e66562c8260/IQBcTtsATdhXQrrXILX0kPDxAYKv2Xgc5jJSrIN9pNN5BgI"
+      "notes": "Sauce Wisdom: \"Step Aside\"",
+      "frontLink": "",
+      "backLink": ""
     },
     {
       "archiveId": "OIL000006",
@@ -90,8 +90,23 @@
       "collected": "2026-12-20",
       "productionYear": "Unknown",
       "notes": "",
-      "frontLink": "https://1drv.ms/i/c/61672e66562c8260/IQAp9SB-NALwS6TrfISaRmbyAQK6NTZRlC3w839f10sVbs0",
-      "backLink": "https://1drv.ms/i/c/61672e66562c8260/IQC6OLO628cpSYpCTW07iMZvAYuCm0inehoM6tYrgF95V_Y"
+      "frontLink": "",
+      "backLink": ""
+    },
+    {
+      "archiveId": "HOS00007",
+      "brand": "Shing Kee",
+      "name": "Hoisin Sauce",
+      "type": "Hoisin",
+      "subtype": "Standard",
+      "packaging": "Packet",
+      "country": "United States",
+      "printedCode": "",
+      "collected": "2026-12-20",
+      "productionYear": "Unknown",
+      "notes": "",
+      "frontLink": "",
+      "backLink": ""
     }
   ]
 }
