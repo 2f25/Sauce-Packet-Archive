@@ -32,6 +32,7 @@ jobs:
       pages: read
     outputs:
       deploy: ${{ steps.prepare.outputs.deploy }}
+      artifact_name: ${{ steps.prepare.outputs.artifact_name }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -103,8 +104,6 @@ jobs:
         run: python scripts/build_photo_manifest.py
       - name: Save validated catalog and photographs
         id: prepare
-        env:
-          EVENT_NAME: ${{ github.event_name }}
         run: |
           git add site/data/catalog.json site/photos
           if ! git diff --cached --quiet; then
@@ -112,18 +111,19 @@ jobs:
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git commit -m "Synchronize sauce packet inventory and photos"
             git push origin HEAD:main
-            echo "deploy=true" >> "$GITHUB_OUTPUT"
-          elif [[ "$EVENT_NAME" == "schedule" ]]; then
-            echo "No inventory or photograph changes; no deployment required."
-            echo "deploy=false" >> "$GITHUB_OUTPUT"
           else
-            echo "deploy=true" >> "$GITHUB_OUTPUT"
+            echo "No inventory or photograph changes."
           fi
+          # A previous deployment may have failed after committing the catalog.
+          # Publish the validated snapshot even if no new changes were found.
+          echo "deploy=true" >> "$GITHUB_OUTPUT"
+          echo "artifact_name=github-pages-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}" >> "$GITHUB_OUTPUT"
       - name: Upload website
         if: steps.prepare.outputs.deploy == 'true'
         uses: actions/upload-pages-artifact@v4
         with:
           path: site
+          name: ${{ steps.prepare.outputs.artifact_name }}
 
   deploy:
     if: needs.build.outputs.deploy == 'true'
@@ -140,3 +140,5 @@ jobs:
       - name: Publish website
         id: deployment
         uses: actions/deploy-pages@v4
+        with:
+          artifact_name: ${{ needs.build.outputs.artifact_name }}
