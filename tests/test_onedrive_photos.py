@@ -45,6 +45,22 @@ class PhotoSyncTests(unittest.TestCase):
             catalog.write_text(json.dumps({"specimens": [changed]}))
             self.assertNotIn("front", build_manifest(photos, catalog)["HON000003"])
 
+    def test_recover_known_cached_photo_with_missing_link(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            photos = root / "photos"
+            photos.mkdir()
+            catalog = root / "catalog.json"
+            fallback = json.loads((Path(__file__).resolve().parents[1] / "scripts" / "photo_fallbacks.json").read_text())["HON000003"]["front"]
+            Image.new("RGBA", (20, 30), "orange").save(photos / fallback)
+            catalog.write_text(json.dumps({"specimens": [dict(ENTRY, frontLink="")]}))
+            self.assertEqual(build_manifest(photos, catalog)["HON000003"]["front"], f"photos/{fallback}")
+            catalog.write_text(json.dumps({"specimens": [ENTRY]}))
+            self.assertNotIn("HON000003", build_manifest(photos, catalog))
+            original = photos / fallback
+            original_bytes = original.read_bytes()
+            self.assertEqual(original.read_bytes(), original_bytes)
+
     def test_html_is_not_an_image(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
