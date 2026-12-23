@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="A catalog of condiment packets, tubs, and their packaging variations.">
-  <meta name="theme-color" content="#f7f5ef">
+  <meta name="theme-color" content="#e82636">
   <title>Sauce Packet Archive</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css?v=notes-1">
-  <script src="app.js?v=notes-2" defer></script>
+  <link rel="stylesheet" href="styles.css?v=retro-20261222">
+  <script src="app.js?v=retro-20261222" defer></script>
 </head>
 <body>
   <a class="skip" href="#catalog">Skip to collection</a>
@@ -21,11 +21,12 @@
       <nav aria-label="Main navigation"><a href="#catalog">Collection</a><a href="#about">About</a></nav>
     </div>
   </header>
-  <main class="wrap">
+  <main class="wrap main-wrap">
     <section class="intro">
       <div>
-        <h1>Condiment packaging,<br><em>preserved.</em></h1>
-        <p>An evolving collection of condiment packaging, documented one specimen at a time.</p>
+        <span class="hero-kicker">THE LITTLE THINGS THAT PACK A PUNCH!</span>
+        <h1>SAUCE PACKET<br><em>ARCHIVE!</em></h1>
+        <p>The world of condiments, one little packet at a time.</p>
       </div>
       <div class="stats" aria-label="Collection statistics">
         <div><strong id="total-stat">—</strong><span>Specimens</span></div>
@@ -34,6 +35,12 @@
         <div><strong id="country-stat">—</strong><span>Countries</span></div>
       </div>
     </section>
+    <div class="arcade-layout">
+      <aside class="side-rail left-rail" aria-label="Archive extras">
+        <div class="rail-sticker roulette-sticker"><span class="sticker-mini">PICK A PACKET!</span><button id="roulette" type="button">Feeling<br>Saucy?</button><span class="sticker-mini">RANDOM SPECIMEN</span></div>
+        <div class="mascot ketchup-mascot" aria-hidden="true"><svg viewBox="0 0 130 155"><path d="M34 16 L94 16 L102 28 L97 37 L102 46 L102 120 L94 132 L34 132 L26 120 L26 46 L31 37 L26 28Z" fill="#ef3444" stroke="#25183a" stroke-width="4"/><path d="M35 25H93M35 122H93" stroke="#fff4a7" stroke-width="3" stroke-dasharray="4 4"/><rect x="36" y="50" width="56" height="53" rx="16" fill="#fff4a7"/><ellipse cx="51" cy="69" rx="5" ry="8" fill="#25183a"/><ellipse cx="77" cy="69" rx="5" ry="8" fill="#25183a"/><path d="M53 84Q64 99 76 84" stroke="#25183a" fill="none" stroke-width="4" stroke-linecap="round"/><path d="M26 88Q9 86 9 70M102 88Q119 86 121 70M46 132L40 146H24M80 132L86 146H102" stroke="#25183a" stroke-width="4" fill="none" stroke-linecap="round"/></svg><span>Squeeze me!</span></div>
+        <div class="rail-sticker tip-sticker"><b>HOT TIP!</b><p>Hover over a specimen to see what spills out.</p></div>
+      </aside>
     <section class="catalog" id="catalog" aria-labelledby="catalog-title">
       <div class="catalog-heading">
         <h2 id="catalog-title">The collection</h2>
@@ -61,12 +68,19 @@
           </div>
         </div>
       </div>
+      <p class="gallery-hint">Hover a packet for a little squeeze &bull; Click to inspect the real specimen</p>
       <div id="specimens" class="specimen-grid" aria-live="polite"></div>
       <div id="pagination" class="pagination" hidden>
         <button id="prev-page" type="button">← Previous</button><span id="page-info"></span><button id="next-page" type="button">Next →</button>
       </div>
       <noscript><p>Enable JavaScript to browse the collection.</p></noscript>
     </section>
+      <aside class="side-rail right-rail" aria-label="Collection highlights">
+        <div class="rail-sticker fresh-sticker"><span class="sticker-mini">JUST IN!</span><b>Freshly<br>Squeezed</b><div id="latest-specimens"></div></div>
+        <div class="mascot mustard-mascot" aria-hidden="true"><svg viewBox="0 0 130 155"><path d="M53 13L75 13L79 38L91 48Q104 56 104 76V129Q104 141 92 141H37Q25 141 25 129V76Q25 56 38 48L49 38Z" fill="#ffdc38" stroke="#25183a" stroke-width="4"/><rect x="48" y="36" width="34" height="14" rx="5" fill="#ff8c36" stroke="#25183a" stroke-width="3"/><ellipse cx="64" cy="92" rx="29" ry="32" fill="#fff9de"/><ellipse cx="54" cy="86" rx="5" ry="8" fill="#25183a"/><ellipse cx="75" cy="86" rx="5" ry="8" fill="#25183a"/><path d="M55 101Q64 113 75 101M25 96L9 83M104 96L120 83" stroke="#25183a" fill="none" stroke-width="4" stroke-linecap="round"/></svg><span>Stay saucy!</span></div>
+        <div class="rail-sticker fact-sticker"><b>ONE PACKET<br>AT A TIME!</b><p>A real physical collection, saved for the future.</p></div>
+      </aside>
+    </div>
     <section id="about" class="about">
       <h2>About the archive</h2>
       <p>As a person who loves collecting, organizing, food, and geography. I wanted to create a index of sauce packets that I cone across in my life. This collection is perfect as it won't take up a lot of space around the house and does not cost any money to collect, making it a fun project.</p>

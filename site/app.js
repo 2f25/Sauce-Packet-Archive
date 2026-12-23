@@ -3,7 +3,7 @@ const $ = (id) => document.getElementById(id);
 const state = { entries: [], manifest: {}, category: "", page: 1, view: "grid", pageSize: 24 };
 const controls = ["brand-filter","packaging-filter","country-filter","subtype-filter"];
 const fieldFor = {"brand-filter":"brand","packaging-filter":"packaging","country-filter":"country","subtype-filter":"subtype"};
-const colors = {"ketchup":"#c72e35","specialty sauce":"#873b92","honey":"#b97a00","mustard":"#a67d0b","mayonnaise":"#716d91","mayo":"#716d91","barbecue":"#85533b","bbq":"#85533b","hot sauce":"#d65825","relish":"#437a45","vinegar":"#776bb1","soy sauce":"#614735","jelly":"#a8457a","salad dressing":"#417f8a","salsa":"#ad4f3b"};
+const colors = {"ketchup":"#c72e35","specialty sauce":"#873b92","honey":"#b97a00","mustard":"#a67d0b","mayonnaise":"#716d91","mayo":"#716d91","barbecue":"#85533b","bbq":"#85533b","hot sauce":"#d65825","relish":"#437a45","vinegar":"#776bb1","soy sauce":"#614735","jelly":"#a8457a","salad dressing":"#417f8a","salsa":"#ad4f3b","oil":"#727416","oils":"#727416","chili sauce":"#b71c1c","hoisin":"#543431","sweet & sour":"#9c315b","teriyaki":"#765449","jam & jelly":"#880e4f","syrup":"#88582e","other":"#555555"};
 const dateFmt = new Intl.DateTimeFormat("en-US",{year:"numeric",month:"short",day:"numeric",timeZone:"UTC"});
 const collator = new Intl.Collator("en",{numeric:true,sensitivity:"base"});
 function element(tag, cls, text) {
@@ -105,15 +105,50 @@ function filtered(){
     default:return found.sort(archiveCompare);
   }
 }
+// Colors describe the illustrative liquid, not the archive category label.
+const liquidColors = {"ketchup":"#c72524","mustard":"#edc126","mayonnaise":"#fff0d5","mayo":"#fff0d5","bbq":"#753421","barbecue":"#753421","hot sauce":"#e34a21","chili sauce":"#c92b1a","soy sauce":"#3c2119","honey":"#da941e","specialty sauce":"#e4ad79","hoisin":"#50261e","oil":"#e2c75b","oils":"#e2c75b","salad dressing":"#f6eedb","ranch":"#f6eedb","relish":"#719c38","sweet & sour":"#eb8432","teriyaki":"#693b24","vinegar":"#cba969","jam & jelly":"#a32861","jelly":"#a32861","syrup":"#b16b26","salsa":"#d94b29"};
+function liquidFor(e){
+  const type=normal(e.type), subtype=normal(e.subtype), name=normal(e.name);
+  if((type==="oil"||type==="oils")&&/chili|chilli|hot/.test(subtype+" "+name))return "#d96b23";
+  if(type==="salad dressing"&&/ranch|caesar/.test(subtype+" "+name))return "#f6eedb";
+  return liquidColors[type]||"#e9b177";
+}
+function addSqueeze(panel, image, e){
+  const stage=element("div","specimen-stage");
+  stage.style.setProperty("--liquid",liquidFor(e));
+  stage.dataset.packaging=normal(e.packaging);
+  const motion=element("div","packet-motion");motion.append(image);
+  const spill=element("span","sauce-spill");spill.setAttribute("aria-hidden","true");
+  spill.append(element("span","sauce-stream"),element("span","sauce-puddle"),element("span","sauce-drop drop-one"),element("span","sauce-drop drop-two"));
+  stage.append(spill,motion);panel.append(stage);
+  // Fit the animation to the real rendered image, regardless of its proportions.
+  function size(){
+    if(!image.naturalWidth||!image.naturalHeight)return;
+    const w=stage.clientWidth,h=stage.clientHeight;
+    const scale=Math.min(w/image.naturalWidth,h/image.naturalHeight,1.5);
+    motion.style.width=Math.round(image.naturalWidth*scale)+"px";
+    motion.style.height=Math.round(image.naturalHeight*scale)+"px";
+    stage.style.setProperty("--spout-x",Math.round((w+image.naturalWidth*scale)/2-9)+"px");
+    stage.style.setProperty("--spout-y",Math.round((h+image.naturalHeight*scale)/2-8)+"px");
+    stage.classList.add("has-photo");
+  }
+  image.addEventListener("load",size);if(image.complete)size();
+  if(typeof ResizeObserver!=="undefined"){
+    // One observer is shared across cards; detached cards are unobserved on render.
+    stage._resize=size; galleryResize.observe(stage);
+  }
+  if(image.complete&&!image.naturalWidth)stage.classList.remove("has-photo");
+  image.addEventListener("error",()=>stage.classList.remove("has-photo"));
+}
+const galleryResize=typeof ResizeObserver!=="undefined"?new ResizeObserver(entries=>{for(const e of entries)e.target._resize?.()}):null;
 function specimenCard(e){
   const card=element("button","specimen-card");card.type="button";
   card.style.setProperty("--type-color",colorFor(e.type));
   card.setAttribute("aria-label","View "+e.archiveId+": "+e.brand+" "+e.name);
   const panel=element("div","image-panel");
   const front=media(e,"front"),back=media(e,"back");
-  const src=front.preview||front.source||back.preview||back.source;
-  const isPreview=Boolean(src && (src===front.preview||src===back.preview));
-  if(src){panel.append(photoImage(src,e.brand+" "+e.name,isPreview?"preview":"original")); if(isPreview)panel.append(element("span","preview-label","AI-edited preview"));}
+  const src=front.source||back.source;
+  if(src){addSqueeze(panel,photoImage(src,e.brand+" "+e.name,"original"),e);}
   else panel.append(element("div","no-photo",front.link||back.link?"Photo pending synchronization":"No photo yet"));
   const body=element("div","card-content");
   body.append(element("span","archive-id",e.archiveId),element("span","item-brand",display(e.brand)),element("h3","item-name",display(e.name)));
@@ -125,7 +160,7 @@ function renderResults(){
   const results=filtered();const max=Math.max(1,Math.ceil(results.length/state.pageSize));state.page=Math.min(state.page,max);
   const start=(state.page-1)*state.pageSize,end=Math.min(start+state.pageSize,results.length);
   $("result-count").textContent=results.length===state.entries.length?results.length+" specimen"+(results.length===1?"":"s"):results.length+" of "+state.entries.length+" specimens";
-  const target=$("specimens");target.className="specimen-grid"+(state.view==="list"?" list":"");target.replaceChildren();
+  const target=$("specimens");target.className="specimen-grid"+(state.view==="list"?" list":"");if(galleryResize)for(const stage of target.querySelectorAll(".specimen-stage"))galleryResize.unobserve(stage);target.replaceChildren();
   if(!results.length){const empty=element("div","empty");empty.append(element("strong","","No matching specimens"),element("p","","Try another search or clear your filters."));target.append(empty);}
   else {const fragment=document.createDocumentFragment();for(const e of results.slice(start,end))fragment.append(specimenCard(e));target.append(fragment)}
   $("pagination").hidden=max===1;$("prev-page").disabled=state.page===1;$("next-page").disabled=state.page>=max;$("page-info").textContent=state.page+" / "+max;
@@ -145,7 +180,7 @@ function openDetail(id,writeHash){
     const m=mediaBySide[side];panel.replaceChildren();notice.textContent="";
     if(m.source) panel.append(photoImage(m.source,e.brand+" "+e.name+" — "+side));
     else panel.append(element("p","no-photo",m.link?"Photo pending synchronization.":"No "+side+" photo recorded."));
-    if(m.preview)notice.textContent="Collection card uses an AI-edited preview. The photograph above is the original when available.";
+    
     for(const button of tabs.children)button.setAttribute("aria-pressed",String(button.dataset.side===side));
   }
   for(const side of ["front","back"]){
@@ -176,13 +211,20 @@ async function initialize(){
     state.entries=data.specimens.map(e=>({...e,subtype:canonicalSubtype(e.subtype)}));
     if(manifestRes?.ok)try{state.manifest=await manifestRes.json()}catch{}
     $("sync-status").textContent=data.source==="Excel Online"?"Last data change: "+dateText(data.updatedAt):data.source==="Local Excel import"?"Local import: "+dateText(data.updatedAt):"Starter inventory · "+dateText(data.updatedAt);
-    renderStats();fillFilters();renderCategories();renderResults();followHash();
+    renderStats();fillFilters();renderCategories();renderResults();renderLatest();followHash();
   }catch(error){
     $("sync-status").textContent="Inventory could not load";$("sync-status").classList.add("error");$("result-count").textContent="Collection unavailable";
     const empty=element("div","empty");empty.append(element("strong","","Unable to load the collection"),element("p","","Refresh this page, or serve the site through a local web server during development."));$("specimens").replaceChildren(empty);
     console.error(error);
   }
 }
+function renderLatest(){
+  const target=$("latest-specimens");target.replaceChildren();
+  for(const e of [...state.entries].sort((a,b)=>collator.compare(b.collected||"",a.collected||"")||archiveCompare(b,a)).slice(0,3)){
+    const btn=element("button","fresh-link",e.brand+" · "+e.name);btn.type="button";btn.addEventListener("click",()=>openDetail(e.archiveId,true));target.append(btn);
+  }
+}
+$("roulette").addEventListener("click",()=>{if(state.entries.length)openDetail(state.entries[Math.floor(Math.random()*state.entries.length)].archiveId,true)});
 $("search").addEventListener("input",()=>{state.page=1;renderResults()});
 for(const id of [...controls,"sort"])$(id).addEventListener("change",()=>{state.page=1;renderResults()});
 $("reset").addEventListener("click",()=>{$("search").value="";controls.forEach(id=>$(id).value="");$("sort").value="oldest";state.category="";state.page=1;renderCategories();renderResults()});
