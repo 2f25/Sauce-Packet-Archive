@@ -16,6 +16,8 @@ EXTENSIONS = {"png": 0, "jpg": 1, "jpeg": 2, "webp": 3, "avif": 4, "gif": 5}
 
 
 def build_manifest(photos=PHOTOS, catalog=CATALOG):
+    fallback_path = Path(__file__).with_name("photo_fallbacks.json")
+    fallbacks = json.loads(fallback_path.read_text(encoding="utf-8")) if fallback_path.is_file() else {}
     photos.mkdir(parents=True, exist_ok=True)
     result = {}
     for path in sorted(photos.iterdir(), key=lambda p: (EXTENSIONS.get(p.suffix.lower()[1:], 99), p.name.lower())):
@@ -34,6 +36,12 @@ def build_manifest(photos=PHOTOS, catalog=CATALOG):
             archive_id = entry["archiveId"]
             for side in ("front", "back"):
                 path = cached_photo(archive_id, side, entry.get(side + "Link", ""), photos)
+                # Recover explicitly selected repository photos only when the
+                # spreadsheet has no link. A new nonempty link always wins.
+                if not path and not entry.get(side + "Link", ""):
+                    name = fallbacks.get(archive_id, {}).get(side, "")
+                    if name and Path(name).name == name and (photos / name).is_file():
+                        path = photos / name
                 if path:
                     record = result.setdefault(archive_id, {})
                     record[side] = f"photos/{path.name}"
