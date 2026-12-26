@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "source": "Excel Online",
-  "updatedAt": "2026-12-23T05:40:54+00:00",
+  "updatedAt": "2026-12-26T08:42:18+00:00",
   "specimens": [
     {
       "archiveId": "KET000001",
@@ -14,9 +14,7 @@
       "printedCode": "",
       "collected": "2026-12-16",
       "productionYear": "Unknown",
-      "notes": "",
-      "frontLink": "",
-      "backLink": ""
+      "notes": ""
     },
     {
       "archiveId": "SPC000002",
@@ -29,9 +27,7 @@
       "printedCode": "",
       "collected": "2026-12-16",
       "productionYear": "Unknown",
-      "notes": "",
-      "frontLink": "",
-      "backLink": ""
+      "notes": ""
     },
     {
       "archiveId": "HON000003",
@@ -44,9 +40,7 @@
       "printedCode": "",
       "collected": "2026-12-17",
       "productionYear": "Unknown",
-      "notes": "",
-      "frontLink": "",
-      "backLink": ""
+      "notes": ""
     },
     {
       "archiveId": "KET000004",
@@ -59,9 +53,7 @@
       "printedCode": "",
       "collected": "2026-12-20",
       "productionYear": "Unknown",
-      "notes": "",
-      "frontLink": "",
-      "backLink": ""
+      "notes": ""
     },
     {
       "archiveId": "HOT000005",
@@ -74,9 +66,7 @@
       "printedCode": "",
       "collected": "2026-12-20",
       "productionYear": "Unknown",
-      "notes": "Sauce Wisdom: \"Step Aside\"",
-      "frontLink": "",
-      "backLink": ""
+      "notes": "Sauce Wisdom: \"Step Aside\""
     },
     {
       "archiveId": "OIL000006",
@@ -89,9 +79,7 @@
       "printedCode": "",
       "collected": "2026-12-20",
       "productionYear": "Unknown",
-      "notes": "",
-      "frontLink": "",
-      "backLink": ""
+      "notes": ""
     },
     {
       "archiveId": "HOS000007",
@@ -104,9 +92,7 @@
       "printedCode": "",
       "collected": "2026-12-20",
       "productionYear": "Unknown",
-      "notes": "",
-      "frontLink": "",
-      "backLink": ""
+      "notes": ""
     },
     {
       "archiveId": "BBQ000008",
@@ -119,9 +105,7 @@
       "printedCode": "",
       "collected": "2026-12-20",
       "productionYear": "Unknown",
-      "notes": "",
-      "frontLink": "",
-      "backLink": ""
+      "notes": ""
     }
   ]
 }
