@@ -86,22 +86,8 @@ jobs:
           extra=()
           if [[ "${ALLOW_EMPTY}" == "true" ]]; then extra+=(--allow-empty); fi
           python scripts/sync_excel.py --mode local --file imports/inventory.xlsx "${extra[@]}"
-      - name: Import linked OneDrive photos
-        id: photo_import
-        continue-on-error: true
-        run: |
-          if python scripts/sync_onedrive_photos.py --needs-download; then
-            pip install playwright==1.56.0
-            python -m playwright install --with-deps chromium
-            python scripts/sync_onedrive_photos.py
-          else
-            echo "No uncached OneDrive photo links."
-          fi
-      - name: Report photo import failure
-        if: steps.photo_import.outcome == 'failure'
-        run: echo '::warning::Photo import could not finish. Retaining existing photographs and continuing deployment.'
-      - name: Index photographs
-        run: python scripts/build_photo_manifest.py
+      - name: Synchronize Google Drive photographs
+        run: python scripts/sync_drive.py
       - name: Save validated catalog and photographs
         id: prepare
         run: |

@@ -38,21 +38,14 @@ function archiveCompare(a,b){
   }
   return collator.compare(a.archiveId,b.archiveId);
 }
-function validRemote(value){
-  try{const url=new URL(value);return url.protocol==="https:"||url.protocol==="http:"?url.href:""}catch{return ""}
-}
 function safeLocal(value){
   return /^photos\/[a-z0-9_-]+\.(?:png|jpe?g|webp|avif|gif)$/i.test(value||"")?value:"";
-}
-function directImage(url){
-  try{return /\.(png|jpe?g|webp|avif|gif)$/i.test(new URL(url).pathname)}catch{return false}
 }
 function media(entry,side){
   const record=state.manifest[entry.archiveId]||{};
   const original=safeLocal(record[side])||"";
   const preview=safeLocal(record[side+"Preview"])||"";
-  const link=validRemote(entry[side+"Link"]);
-  return {original,preview,link,source:original||(directImage(link)?link:"")};
+  return {original,preview,source:original};
 }
 function photoImage(src,alt,cls){
   const im=element("img",cls);im.src=src;im.alt=alt;im.loading="lazy";im.decoding="async";
@@ -149,7 +142,7 @@ function specimenCard(e){
   const front=media(e,"front"),back=media(e,"back");
   const src=front.source||back.source;
   if(src){addSqueeze(panel,photoImage(src,e.brand+" "+e.name,"original"),e);}
-  else panel.append(element("div","no-photo",front.link||back.link?"Photo pending synchronization":"No photo yet"));
+  else panel.append(element("div","no-photo","No photo yet"));
   const body=element("div","card-content");
   body.append(element("span","archive-id",e.archiveId),element("span","item-brand",display(e.brand)),element("h3","item-name",display(e.name)));
   const meta=element("div","item-meta");meta.append(element("span","item-type",display(e.type)),element("span","",display(e.packaging)),element("span","item-arrow","↗"));body.append(meta);
@@ -179,13 +172,13 @@ function openDetail(id,writeHash){
   function show(side){
     const m=mediaBySide[side];panel.replaceChildren();notice.textContent="";
     if(m.source) panel.append(photoImage(m.source,e.brand+" "+e.name+" — "+side));
-    else panel.append(element("p","no-photo",m.link?"Photo pending synchronization.":"No "+side+" photo recorded."));
+    else panel.append(element("p","no-photo","No "+side+" photo recorded."));
     
     for(const button of tabs.children)button.setAttribute("aria-pressed",String(button.dataset.side===side));
   }
   for(const side of ["front","back"]){
     const m=mediaBySide[side];
-    if(side==="back"&&!m.source&&!m.link&&!m.preview)continue;
+    if(side==="back"&&!m.source&&!m.preview)continue;
     const btn=element("button","",side==="front"?"Front":"Back");
     btn.type="button";btn.dataset.side=side;btn.addEventListener("click",()=>show(side));tabs.append(btn);
   }

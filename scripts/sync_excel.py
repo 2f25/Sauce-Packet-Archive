@@ -40,8 +40,6 @@ ALIASES = {
     "productionYear": ["Year of Production", "Production Year", "Year Manufactured", "Manufacturing Year"],
     "dateSource": ["Date Source", "Production Year Source", "Year Source"],
     "notes": ["Notes", "Note"],
-    "frontLink": ["Front Photo", "Front Image", "Front Photo Link", "Front"],
-    "backLink": ["Back Photo", "Back Image", "Back Photo Link", "Back"],
 }
 REQUIRED = ("archiveId", "brand", "name", "type", "packaging")
 EMPTY_VALUES = {"", "n/a", "na", "none", "unknown", "-", "—"}
@@ -80,17 +78,6 @@ def https_link(value):
         return text if url.scheme in ("https", "http") and url.netloc and not url.username and not url.password else ""
     except ValueError:
         return ""
-
-def photo_link(raw_cell, cached_cell):
-    link = getattr(raw_cell, "hyperlink", None)
-    if link and link.target:
-        return https_link(link.target)
-    val = raw_cell.value
-    if isinstance(val, str) and val.lstrip().upper().startswith("=HYPERLINK("):
-        match = re.match(r'\s*=HYPERLINK\(\s*"((?:[^"]|"")*)"', val, flags=re.I)
-        if match:
-            return https_link(match.group(1).replace('""', '"'))
-    return https_link(cached_cell.value) or https_link(val)
 
 def as_date(value):
     if isinstance(value, (dt.datetime, dt.date)):
@@ -228,8 +215,6 @@ def parse_inventory(payload, sheet_name="Inventory"):
             raise ValueError("Inventory sheet is unusually large. Remove excessive empty formatted rows.")
         entries, seen = [], set()
         for row in range(header + 1, sheet.max_row + 1):
-            def rawcell(key):
-                return sheet.cell(row, columns[key]) if key in columns else None
             def cachedcell(key):
                 return values.cell(row, columns[key]) if key in columns else None
             def get(key):
@@ -257,13 +242,10 @@ def parse_inventory(payload, sheet_name="Inventory"):
                 "packaging":value("packaging"), "country":value("country"),
                 "printedCode":remove_zeros_loss(codecell) if codecell is not None else "",
                 "collected":as_date(get("collected")), "productionYear":year(get("productionYear")),
-                "notes":value("notes"), "frontLink":"", "backLink":""
+                "notes":value("notes")
             }
             if value("dateSource"):
                 entry["dateSource"]=value("dateSource")
-            for side in ("frontLink","backLink"):
-                if side in columns:
-                    entry[side]=photo_link(rawcell(side),cachedcell(side))
             entries.append(entry)
         def ordering(e):
             match = re.search(r"\d+$",e["archiveId"])

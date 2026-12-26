@@ -31,8 +31,8 @@ class SyncTests(unittest.TestCase):
         result=parse_inventory(workbook([row()]))[0]
         self.assertEqual(result["archiveId"],"KET000001")
         self.assertEqual(result["printedCode"],"04050036052700")
-        self.assertEqual(result["frontLink"],"https://example.com/original-front.jpg")
-        self.assertEqual(result["backLink"],"")
+        self.assertNotIn("frontLink",result)
+        self.assertNotIn("backLink",result)
         self.assertEqual(result["collected"],"2026-12-16")
         self.assertEqual(result["productionYear"],"Unknown")
     def test_global_sequential_order(self):
