@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "source": "Excel Online",
-  "updatedAt": "2026-12-26T08:42:18+00:00",
+  "updatedAt": "2026-12-27T08:38:33+00:00",
   "specimens": [
     {
       "archiveId": "KET000001",
@@ -66,7 +66,7 @@
       "printedCode": "",
       "collected": "2026-12-20",
       "productionYear": "Unknown",
-      "notes": "Sauce Wisdom: \"Step Aside\""
+      "notes": "Sauce Wisdom: \"Step aside\""
     },
     {
       "archiveId": "OIL000006",
@@ -106,6 +106,110 @@
       "collected": "2026-12-20",
       "productionYear": "Unknown",
       "notes": ""
+    },
+    {
+      "archiveId": "HOT000009",
+      "brand": "Taco Bell",
+      "name": "Hot",
+      "type": "Hot Sauce",
+      "subtype": "Standard",
+      "packaging": "Packet",
+      "country": "United States",
+      "printedCode": "",
+      "collected": "2026-12-26",
+      "productionYear": "Unknown",
+      "notes": "Sauce Wisdom: \"Of course I will!\""
+    },
+    {
+      "archiveId": "HOT000010",
+      "brand": "Taco Bell",
+      "name": "(Mild)",
+      "type": "Hot Sauce",
+      "subtype": "Standard",
+      "packaging": "Packet",
+      "country": "United States",
+      "printedCode": "",
+      "collected": "2026-12-26",
+      "productionYear": "Unknown",
+      "notes": "Sauce Wisdom: \"You so get me\""
+    },
+    {
+      "archiveId": "HOT000011",
+      "brand": "Taco Bell",
+      "name": "Diablo",
+      "type": "Hot Sauce",
+      "subtype": "Standard",
+      "packaging": "Packet",
+      "country": "United States",
+      "printedCode": "",
+      "collected": "2026-12-26",
+      "productionYear": "Unknown",
+      "notes": "Blank Sauce Wisdom"
+    },
+    {
+      "archiveId": "HOT000012",
+      "brand": "Taco Bell",
+      "name": "Fire!",
+      "type": "Hot Sauce",
+      "subtype": "Standard",
+      "packaging": "Packet",
+      "country": "United States",
+      "printedCode": "",
+      "collected": "2026-12-26",
+      "productionYear": "Unknown",
+      "notes": "Sauce Wisdom: \"Didn't hear it from me\""
+    },
+    {
+      "archiveId": "HOS000013",
+      "brand": "Lee Kum Kee",
+      "name": "Hoisin Sauce",
+      "type": "Hoisin",
+      "subtype": "Standard",
+      "packaging": "Packet",
+      "country": "United States",
+      "printedCode": "",
+      "collected": "2026-12-26",
+      "productionYear": "Unknown",
+      "notes": "the background design 👀"
+    },
+    {
+      "archiveId": "CHL000014",
+      "brand": "Panda Express (Lee Kum Kee)",
+      "name": "Chili Sauce",
+      "type": "Chili Sauce",
+      "subtype": "Standard",
+      "packaging": "Packet",
+      "country": "United States",
+      "printedCode": "",
+      "collected": "2026-12-26",
+      "productionYear": "Unknown",
+      "notes": ""
+    },
+    {
+      "archiveId": "HOT000015",
+      "brand": "Taco Bell",
+      "name": "(Mild)",
+      "type": "Hot Sauce",
+      "subtype": "Standard",
+      "packaging": "Packet",
+      "country": "United States",
+      "printedCode": "",
+      "collected": "2026-12-26",
+      "productionYear": "Unknown",
+      "notes": "Sauce Wisdom: \"That moment when...\""
+    },
+    {
+      "archiveId": "HOT000016",
+      "brand": "Taco Bell",
+      "name": "Diablo",
+      "type": "Hot Sauce",
+      "subtype": "Standard",
+      "packaging": "Packet",
+      "country": "United States",
+      "printedCode": "",
+      "collected": "2026-12-26",
+      "productionYear": "Unknown",
+      "notes": "Sauce Wisdom: \"Problem solved\""
     }
   ]
 }
